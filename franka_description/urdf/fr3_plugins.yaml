@@ -1,0 +1,23 @@
+kinematic_plugins:
+  search_libraries:
+    - tesseract_kinematics_kdl_factories
+  fwd_kin_plugins:
+    manipulator_fr3:
+      default: KDLFwdKinChain
+      plugins:
+        KDLFwdKinChain:
+          class: KDLFwdKinChainFactory
+          config:
+            base_link: fr3_link0
+            tip_link: fr3_link7
+  inv_kin_plugins:
+    manipulator_fr3:
+      default: KDLInvKinChainLMA
+      plugins:
+        KDLInvKinChainLMA:
+          class: KDLInvKinChainLMAFactory
+          config:
+            base_link: fr3_link0
+            tip_link: fr3_link7
+            max_iterations: 2000
+            epsilon: 1e-6

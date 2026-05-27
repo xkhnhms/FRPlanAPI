@@ -1,0 +1,81 @@
+# kinematic_plugins:
+#   search_libraries:
+#     - tesseract_kinematics_opw_factories
+#   fwd_kin_plugins:
+#     manipulator:
+#       default: KDLFwdKinChain
+#       plugins:
+#         KDLFwdKinChain:
+#           class: KDLFwdKinChainFactory
+#           config:
+#             base_link: base_link
+#             tip_link: tool0
+#   inv_kin_plugins:
+#     manipulator:
+#       default: OPWInvKin
+#       plugins:
+#         OPWInvKin:
+#           class: OPWInvKinFactory
+#           config:
+#             base_link: base_link
+#             tip_link: tool0
+#             params:
+#               a1: 0.0
+#               a2: 0.647
+#               a3: 0.6005
+#               b: 0.0
+#               c1: 0.1632
+#               c2: 0.0
+#               c3: 0.0
+#               c4: 0.0
+#               offsets: [0, 0, 0, 0, 0, 0]
+#               sign_corrections: [1, 1, 1, 1, 1, 1]
+
+# kinematic_plugins:
+#   search_libraries:
+#     - tesseract_kinematics_kdl_factories
+#   fwd_kin_plugins:
+#     manipulator:
+#       default: KDLFwdKinChain
+#       plugins:
+#         KDLFwdKinChain:
+#           class: KDLFwdKinChainFactory
+#           config:
+#             base_link: base_link
+#             tip_link: tool0
+#   inv_kin_plugins:
+#     manipulator:
+#       default: KDLInvKinChainLMA
+#       plugins:
+#         KDLInvKinChainLMA:
+#           class: KDLInvKinChainLMAFactory
+#           config:
+#             base_link: base_link
+#             tip_link: tool0
+#             max_iterations: 2000
+#             epsilon: 1e-6
+
+
+kinematic_plugins:
+  search_libraries:
+    - tesseract_kinematics_kdl_factories
+  fwd_kin_plugins:
+    manipulator_i10H:
+      default: KDLFwdKinChain
+      plugins:
+        KDLFwdKinChain:
+          class: KDLFwdKinChainFactory
+          config:
+            base_link: base_link
+            tip_link: wrist3_Link
+  inv_kin_plugins:
+    manipulator_i10H:
+      default: KDLInvKinChainLMA
+      plugins:
+        KDLInvKinChainLMA:
+          class: KDLInvKinChainLMAFactory
+          config:
+            base_link: base_link
+            tip_link: wrist3_Link
+            max_iterations: 2000
+            epsilon: 1e-6

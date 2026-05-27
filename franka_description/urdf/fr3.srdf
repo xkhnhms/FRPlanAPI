@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<robot name="fr3">
+    <group name="manipulator_fr3">
+        <chain base_link="fr3_link0" tip_link="fr3_link7" />
+    </group>
+
+    <kinematics_plugin_config filename="./fr3_plugins.yaml"/>
+    <virtual_joint name="FixedBase" type="fixed" parent_frame="world" child_link="base" />
+</robot>
